@@ -18,4 +18,12 @@ Oli - CSS
 
 Kieran - Home Page HTML
 
-WIll - Timetable HTML
+Will - Timetable HTML
+
+Branch Prefixes:
+
+feat - feature
+
+fix - bugfix
+
+style - css style manipulation
