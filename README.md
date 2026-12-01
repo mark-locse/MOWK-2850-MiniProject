@@ -5,6 +5,8 @@ Overall goal: "Proof of Concept" UniLeeds App Re-Design
 
 Current Sprint Goal: Make a timetable that is easy to navigate to with example lectures displaying.
 
+**CURRENT TO DO: Make a Home Page, a way to navigate to and from the Timetable page, and the timetable page itself.**
+
 The plugins that make up our template files come with gradle configuration so we will be using the related commands (./gradlew build/run/clean mostly).
 We should probably make separate files within the "Kotlin" subdirectory to add new code, it should all compile safely when building.
 
