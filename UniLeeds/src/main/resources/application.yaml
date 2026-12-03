@@ -3,6 +3,7 @@ ktor:
     port: 8080
   application:
     modules:
+      - com.example.MainKt.configureDatabase
       - com.example.HttpKt.configureHttp
       - com.example.SerializationKt.configureSerialization
       - com.example.StatusPagesKt.configureStatusPages
