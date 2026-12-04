@@ -20,10 +20,10 @@ Kieran - Home Page HTML
 
 Will - Timetable HTML
 
-Branch Prefixes:
+# Branch Prefixes:
 
-feat - feature
+feat - Feature to be added in this branch
 
-fix - bugfix
+fix - Bug/s being fixed in this branch
 
-style - css style manipulation
+style - CSS style 
