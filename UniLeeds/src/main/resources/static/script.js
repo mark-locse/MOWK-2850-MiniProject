@@ -8,8 +8,16 @@ function closeNav() {
   document.getElementById("main").style.marginLeft = "0";
 } 
 
+// Oliver Cruise
+// StudentID: 201823825
+
+// javascript for profile function
+
 document.addEventListener("DOMContentLoaded", async () => {
     try {
+
+      // fetches data retrieved from database
+
         const response = await fetch("http://127.0.0.1:8080/profile");
 
         const user = await response.json();
