@@ -22,9 +22,28 @@
   transition: 0.3s;
   white-space: nowrap;
 }
+.sidebar b {
+  position: absolute;
+  bottom: 0;
+
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+.logout {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+  
 .sidebar a:hover {
   color: #f1f1f1;
 }
+
 .sidebar .closebtn {
   position: absolute;
   top: 0;
@@ -32,6 +51,7 @@
   font-size: 36px;
   margin-left: 50px;
 }
+
 .openbtn {
   position: absolute;
   top: 20px;
@@ -56,6 +76,7 @@
 @media screen and (max-height: 450px) {
   .sidebar {padding-top: 15px;}
   .sidebar a {font-size: 18px;}
+  .sidebar b {font-size: 18px;}
 }
 
 .profile {
