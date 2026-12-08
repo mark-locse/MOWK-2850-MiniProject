@@ -1,0 +1,161 @@
+<!-- Declaring html doctype -->
+<!doctype html>
+<html lang="en">
+    <!-- Defining header and doc specific metadata -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="timetable.css">
+        <script src="script.js"></script>
+        <meta name="color-scheme" content="light dark">
+        <title>Timetable</title>
+    </head>
+
+    <!-- Main body components -->
+    <body>
+
+        <header>
+            <h1>My Timetable</h1>
+            <button class="openbtn" onclick="openNav()">☰</button>
+        </header>
+
+        <div id = "sidebar" class="sidebar">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <div class="sidebar-header">
+                <a href="index.html" class="brand"><strong>My Portal</strong></a>
+            </div>
+
+            <div class="sidebar-nav">
+
+                <a href="profile.html" aria-current="page">Profile</a></li>
+                <a href="timetable.html" aria-current="page">Timetable</a></li>
+                <a href="maps.html" aria-current="page">Maps</a></li>
+                <a href="modules.html" aria-current="page">Modules</a></li>
+                <a href="organisations.html" aria-current="page">Organisations</a></li>
+            </div>
+        </div>
+
+        <main>
+
+            <!-- Week navigation -->
+            <section class="week-navigation">
+                <!-- Create previous week button -->
+                <button id="previous-week">Previous</button>
+
+                <h2>Week Commencing: 2nd October</h2>
+
+                <!-- Create next week button -->
+                <button id="next-week">Next</button>
+            </section>
+
+            <!-- Timetable body -->
+            <section class="timetable-container">
+
+                <table class="timetable">
+
+                    <!-- Defining table headers -->
+                    <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                    </thead>
+
+                    <!-- Defining rows -->
+                    <tbody id="timetable-body">
+                        <tr>
+                            <th>09:00 - 10:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>10:00 - 11:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>11:00 - 12:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>12:00 - 13:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>13:00 - 14:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>14:00 - 15:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>15:00 - 16:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>16:00 - 17:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <th>17:00 - 18:00</th>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+        <!-- Load js file -->
+        <script src="timetable.js"></script>
+    </body>
+</html>
+

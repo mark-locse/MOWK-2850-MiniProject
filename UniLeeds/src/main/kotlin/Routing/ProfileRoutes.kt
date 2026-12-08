@@ -11,6 +11,9 @@ import io.ktor.server.routing.*
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.jdbc.selectAll
+import io.ktor.server.sessions.*
+import io.ktor.http.*
+import Routing.LoginSessions.Session
 
 fun Route.profileRoutes() {
 
@@ -18,9 +21,16 @@ fun Route.profileRoutes() {
 
     get("/profile") {
 
-        // sets currentStudent to a particular user, in this case student1
+        val session = call.sessions.get<Session>()
 
-        val currentUsername = "student1"
+        if (session == null) {
+            call.respond(HttpStatusCode.Unauthorized)
+            return@get
+        }
+
+        val currentUsername = session.identity.username
+
+        // sets currentStudent to a particular user, in this case student1
 
         // retrieves the data from the database
 

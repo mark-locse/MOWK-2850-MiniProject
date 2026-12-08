@@ -1,0 +1,151 @@
+/* General page styling */
+
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Main content */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Week navigation */
+
+.week-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #34415c;
+    color: #bfbbbb;
+    cursor: pointer;
+}
+
+/* Timetable */
+
+.timetable-container {
+    overflow-x: auto;
+    background-color: #191919;
+    border-radius: 10px;
+}
+
+.timetable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.timetable th,
+.timetable td {
+    border: 1px solid #878484;
+    padding: 10px;
+    text-align: center;
+    min-width: 110px;
+    height: 65px;
+}
+
+.timetable thead th {
+    background-color: #3157a4;
+    color: #bdbaba;
+}
+
+.timetable tbody th {
+    background-color: #1d1d1d;
+}
+
+/* Lessons */
+
+.lesson {
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.brand {
+    font-size: 1.5rem;
+}
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition: 0.5s;
+}
+.sidebar a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+.sidebar a:hover {
+    color: #f1f1f1;
+}
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+.openbtn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #111;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+}
+
+.openbtn:hover {
+    background-color: #444;
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .week-navigation {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .week-navigation h2 {
+        font-size: 16px;
+    }
+
+    .timetable-container {
+        overflow-x: auto;
+    }
+
+    .timetable {
+        min-width: 750px;
+    }
+}
