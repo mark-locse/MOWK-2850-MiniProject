@@ -3,40 +3,49 @@ package database
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import org.jetbrains.exposed.v1.jdbc.update
+import org.jetbrains.exposed.v1.core.eq
 
 fun seed() {
     transaction {
+        if (Users.selectAll().where { Users.passwordHash eq "hashed_password" }.count() > 0) {
+            val demoPasswordHash = PasswordHasher.hash("password123")
+            Users.update({ Users.passwordHash eq "hashed_password" }) {
+                it[passwordHash] = demoPasswordHash
+            }
+        }
+
         if (Users.selectAll().limit(1).firstOrNull() != null) return@transaction
 
         //Users
         Users.insert {
             it[username] = "admin"
             it[email] = "adminmail@gmail.com"
-            it[passwordHash] = "hashed_password"
+            it[passwordHash] = PasswordHasher.hash("password123")
             it[role] = "Staff"
         }
         Users.insert {
             it[username] = "student1"
             it[email] = "student1@leeds.ac.uk"
-            it[passwordHash] = "hashed_password"
+            it[passwordHash] = PasswordHasher.hash("password123")
             it[role] = "Student"
         }
         Users.insert {
             it[username] = "student2"
             it[email] = "student2@leeds.ac.uk"
-            it[passwordHash] = "hashed_password"
+            it[passwordHash] = PasswordHasher.hash("password123")
             it[role] = "Student"
         }
         Users.insert {
             it[username] = "staff1"
             it[email] = "staff1@leeds.ac.uk"
-            it[passwordHash] = "hashed_password"
+            it[passwordHash] = PasswordHasher.hash("password123")
             it[role] = "Staff"
         }
         Users.insert {
             it[username] = "staff2"
             it[email] = "staff2@leeds.ac.uk"
-            it[passwordHash] = "hashed_password"
+            it[passwordHash] = PasswordHasher.hash("password123")
             it[role] = "Staff"
         }
 

@@ -1,4 +1,4 @@
-package com.example.routes
+package Routing
 
 import database.Users
 import io.ktor.server.response.*
