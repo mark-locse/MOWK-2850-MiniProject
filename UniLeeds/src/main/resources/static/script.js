@@ -8,6 +8,10 @@ function closeNav() {
   document.getElementById("main").style.marginLeft = "0";
 } 
 
+function logOut() {
+  document.cookie = "session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  window.location.href = "login.html";
+}
 document.addEventListener("DOMContentLoaded", async () => {
     try {
         const response = await fetch("http://127.0.0.1:8080/profile");

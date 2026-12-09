@@ -9,9 +9,6 @@ import io.ktor.server.http.content.*
 fun Application.configureRouting() {
     routing {
         //Runs respective routes for each page
-        get("/") {
-            call.respondRedirect("/login.html")
-        }
 
         loginRoutes()
         timetableRoutes()
