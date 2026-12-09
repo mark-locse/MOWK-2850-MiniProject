@@ -1,18 +1,12 @@
-// Define urlParams to access studentId
-const urlParams = new URLSearchParams(window.location.search);
-
-// Retrieve studentId
-const studentId = urlParams.get("studentId");
-
 // Creates loadTimetable function
-async function loadTimetable(studentId) {
+async function loadTimetable() {
 
-    // Request the student's timetable from Ktor
-    const response = await fetch(`/api/timetable/${studentId}`);
+    // Request the timetable from Ktor
+    const response = await fetch("/api/timetable");
 
     // Check response
     if (!response.ok) {
-        throw new Error("Failed to retrieve timetable: Student may not exist");
+        throw new Error("Failed to retrieve timetable: User may not exist");
     }
 
     // Convert the JSON response into JavaScript data
@@ -37,8 +31,10 @@ async function loadTimetable(studentId) {
         }
     }
 
-    // forEach lesson given by backend, edit table
-    lessons.forEach(lesson => {
+    // forEach lesson given by backend, edit table from friday to monday to avoid cell conflicts
+    lessons
+        .sort((a, b) => dayColumns[b.day] - dayColumns[a.day])
+        .forEach(lesson => {
 
         // Access column by day
         const columnIndex = dayColumns[lesson.day];
@@ -75,12 +71,14 @@ async function loadTimetable(studentId) {
         lessonTime.textContent = `${lesson.startTime} - ${lesson.endTime}`;
 
         const room = document.createElement("div");
-        room.textContent = `Room ${lesson.room}`;
+        room.textContent = `${lesson.room}`;
 
         // Inserts elements
         cell.append(moduleCode, moduleName, lessonTime, room);
     });
 }
 
-// Loads timetable for studentId
-loadTimetable(studentId);
+
+
+// Loads timetable
+loadTimetable();
