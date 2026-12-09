@@ -1,6 +1,8 @@
 package com.example
 
 import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.post
 import io.ktor.client.request.forms.submitForm
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -52,6 +54,49 @@ class ServerTest {
 
         assertEquals(HttpStatusCode.Unauthorized, response.status)
         assertNull(response.headers[HttpHeaders.SetCookie])
+    }
+
+    @Test
+    fun `invalid session cookie is rejected and cleared`() = testApplication {
+        configure()
+
+        val response = client.get("/api/session") {
+            header(HttpHeaders.Cookie, "session=fabricated-token")
+        }
+
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
+        assertTrue(assertNotNull(response.headers[HttpHeaders.SetCookie]).contains("Max-Age=0"))
+    }
+
+    @Test
+    fun `logout invalidates the server session and clears the cookie`() = testApplication {
+        configure()
+
+        val loginResponse = client.submitForm(
+            url = "/login",
+            formParameters = Parameters.build {
+                append("username", "admin")
+                append("password", "password123")
+            }
+        )
+        val sessionId = assertNotNull(loginResponse.headers[HttpHeaders.SetCookie])
+            .substringAfter("session=")
+            .substringBefore(';')
+
+        val validSessionResponse = client.get("/api/session") {
+            header(HttpHeaders.Cookie, "session=$sessionId")
+        }
+        val logoutResponse = client.post("/logout") {
+            header(HttpHeaders.Cookie, "session=$sessionId")
+        }
+        val validationResponse = client.get("/api/session") {
+            header(HttpHeaders.Cookie, "session=$sessionId")
+        }
+
+        assertEquals(HttpStatusCode.NoContent, validSessionResponse.status)
+        assertEquals(HttpStatusCode.NoContent, logoutResponse.status)
+        assertTrue(assertNotNull(logoutResponse.headers[HttpHeaders.SetCookie]).contains("Max-Age=0"))
+        assertEquals(HttpStatusCode.Unauthorized, validationResponse.status)
     }
 
 }

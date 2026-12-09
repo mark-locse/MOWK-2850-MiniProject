@@ -10,6 +10,39 @@ import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 fun Route.loginRoutes() {
+    get("/api/session") {
+        val sessionId = call.request.cookies["session"]
+        if (LoginSessions.identityFor(sessionId) == null) {
+            call.response.cookies.append(
+                name = "session",
+                value = "",
+                maxAge = 0,
+                path = "/",
+                httpOnly = true,
+                secure = call.request.local.scheme == "https",
+                extensions = mapOf("SameSite" to "Lax")
+            )
+            call.respond(HttpStatusCode.Unauthorized)
+            return@get
+        }
+
+        call.respond(HttpStatusCode.NoContent)
+    }
+
+    post("/logout") {
+        LoginSessions.invalidate(call.request.cookies["session"])
+        call.response.cookies.append(
+            name = "session",
+            value = "",
+            maxAge = 0,
+            path = "/",
+            httpOnly = true,
+            secure = call.request.local.scheme == "https",
+            extensions = mapOf("SameSite" to "Lax")
+        )
+        call.respond(HttpStatusCode.NoContent)
+    }
+
     // Serve the login page
     get("/login") {
         call.respondRedirect("/login.html")
@@ -89,6 +122,6 @@ fun Route.loginRoutes() {
             secure = call.request.local.scheme == "https",
             extensions = mapOf("SameSite" to "Lax")
         )
-        call.respondRedirect("/index.html")
+        call.respondRedirect("/")
     }
 }

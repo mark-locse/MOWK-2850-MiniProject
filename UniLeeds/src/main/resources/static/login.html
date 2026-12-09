@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="login.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
     <meta name="color-scheme" content="light dark">
+    <script>
+      fetch("/api/session", { credentials: "same-origin" })
+        .then(response => {
+          if (response.status === 204) {
+            window.location.replace("/");
+          }
+        })
+        .catch(error => console.error("Could not check session:", error));
+    </script>
   </head>
 <body>
     <main class="login-layout">

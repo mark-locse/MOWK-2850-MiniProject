@@ -10,10 +10,12 @@
     <script src="script.js"></script>
     <meta name="color-scheme" content="light dark">
     <main class="container-fluid">
+
+    <script>requireSession();</script>
   </head>
   <body>
         <div id="main">
-          <h1 style="text-align:center">Welcome to Uni of Leeds (evil) homepage....</h1>
+          <h1 style="text-align:center">Welcome to Uni of Leeds homepage</h1>
           <button class="openbtn" onclick="openNav()">☰</button> 
           <div id="main">
         </div>
@@ -32,7 +34,7 @@
             <a href="maps.html" aria-current="page">Maps</a></li>
             <a href="modules.html" aria-current="page">Modules</a></li>
             <a href="organisations.html" aria-current="page">Organisations</a></li>
-            <a href="login.html" class="logout" onClick="logOut()" aria-current="page">Logout</a></li>
+            <a href="/login.html" class="logoutbtn" onClick="logOut(event)">Logout</a>
           </div>
       </div>
 

@@ -30,6 +30,10 @@ object LoginSessions {
         return session.identity
     }
 
+    fun invalidate(sessionId: String?) {
+        if (sessionId != null) sessions.remove(sessionId)
+    }
+
     data class LoginIdentity(
         val userId: Int,
         val username: String,

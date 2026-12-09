@@ -8,10 +8,26 @@ function closeNav() {
   document.getElementById("main").style.marginLeft = "0";
 } 
 
-function logOut() {
-  document.cookie = "session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-  window.location.href = "login.html";
+function requireSession() {
+  document.documentElement.style.visibility = "hidden";
+  fetch("/api/session", { credentials: "same-origin" })
+    .then(response => {
+      if (!response.ok) {
+        window.location.replace("/login.html");
+        return;
+      }
+      document.documentElement.style.visibility = "visible";
+    })
+    .catch(() => window.location.replace("/login.html"));
 }
+
+function logOut(event) {
+  event.preventDefault();
+  fetch("/logout", { method: "POST", credentials: "same-origin" })
+    .catch(() => {})
+    .finally(() => window.location.replace("/login.html"));
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     try {
         const response = await fetch("http://127.0.0.1:8080/profile");

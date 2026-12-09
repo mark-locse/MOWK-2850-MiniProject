@@ -34,7 +34,7 @@
   transition: 0.3s;
   white-space: nowrap;
 }
-.logout {
+.logoutbtn {
   position: absolute;
   bottom: 0;
   left: 0;
