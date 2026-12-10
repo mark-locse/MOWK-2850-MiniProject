@@ -43,7 +43,80 @@ function logOut(event) {
     .finally(() => window.location.replace("/login.html"));
 }
 
+const colourVisionPalettes = {
+  standard: {
+    actionBackground: "#111",
+    actionText: "#fff",
+    menuBackground: "#111",
+    menuText: "#fff",
+    timetableBackground: "#3157a4",
+    timetableText: "#fff",
+    sidebarBackground: "#111",
+    sidebarText: "#818181"
+  },
+  protanopia: {
+    actionBackground: "#005a9c",
+    actionText: "#ffffff",
+    menuBackground: "#005a9c",
+    menuText: "#ffffff",
+    timetableBackground: "#0072b2",
+    timetableText: "#ffffff",
+    sidebarBackground: "#005a9c",
+    sidebarText: "#d1d1d1"
+  },
+  deuteranopia: {
+    actionBackground: "#005a9c",
+    actionText: "#ffffff",
+    menuBackground: "#005a9c",
+    menuText: "#ffffff",
+    timetableBackground: "#0072b2",
+    timetableText: "#ffffff",
+    sidebarBackground: "#005a9c",
+    sidebarText: "#d1d1d1"
+  },
+  tritanopia: {
+    actionBackground: "#8a2e00",
+    actionText: "#ffffff",
+    menuBackground: "#8a2e00",
+    menuText: "#ffffff",
+    timetableBackground: "#a63d00",
+    timetableText: "#ffffff",
+    sidebarBackground: "#8a2e00",
+    sidebarText: "#d1d1d1"
+  }
+};
+
+function applyColourVision(preference) {
+  const palette = colourVisionPalettes[preference] || colourVisionPalettes.standard;
+  const root = document.documentElement;
+
+  root.style.setProperty("--accessible-action-background", palette.actionBackground);
+  root.style.setProperty("--accessible-action-text", palette.actionText);
+  root.style.setProperty("--accessible-menu-background", palette.menuBackground);
+  root.style.setProperty("--accessible-menu-text", palette.menuText);
+  root.style.setProperty("--accessible-timetable-background", palette.timetableBackground);
+  root.style.setProperty("--accessible-timetable-text", palette.timetableText);
+  root.style.setProperty("--accessible-sidebar-background", palette.sidebarBackground);
+  root.style.setProperty("--accessible-sidebar-text", palette.sidebarText);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  const savedPreference = localStorage.getItem("colourVision") || "standard";
+  applyColourVision(savedPreference);
+
+  const colourVisionSelect = document.getElementById("colour-vision");
+  if (colourVisionSelect) {
+    if ([...colourVisionSelect.options].some(option => option.value === savedPreference)) {
+      colourVisionSelect.value = savedPreference;
+    }
+
+    document.getElementById("save-colour-vision")?.addEventListener("click", () => {
+      const preference = colourVisionSelect.value;
+      localStorage.setItem("colourVision", preference);
+      applyColourVision(preference);
+    });
+  }
+
     try {
         const response = await fetch("http://127.0.0.1:8080/profile");
 
