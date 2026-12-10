@@ -22,10 +22,24 @@
           <div id="main">
         </div>
 
-        <div id="profile">
-            <p><strong>Username:</strong> <span id="username"></span></p>
-            <p><strong>Email:</strong> <span id="email"></span></p>
-            <p><strong>Role:</strong> <span id="role"></span></p>
+        <div class="profile-sections">
+          <div id="profile" class="profile-block">
+              <h3> Personal Information </h3>
+              <p><strong>Username:</strong> <span id="username"></span></p>
+              <p><strong>Email:</strong> <span id="email"></span></p>
+              <p><strong>Role:</strong> <span id="role"></span></p>
+          </div>
+          <aside class="profile-block">
+            <h3>Colourblind settings</h3>
+            <label for="colour-vision">Colour vision preference</label>
+            <select id="colour-vision" name="colour-vision">
+              <option value="standard">No adjustment</option>
+              <option value="protanopia">Protanopia</option>
+              <option value="deuteranopia">Deuteranopia</option>
+              <option value="tritanopia">Tritanopia</option>
+            </select>
+            <button id="save-colour-vision">Apply Settings</button>
+          </aside>
         </div>
         <aside class="sidebar">
 
