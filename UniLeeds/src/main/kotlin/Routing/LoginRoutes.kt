@@ -12,7 +12,8 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 fun Route.loginRoutes() {
     get("/api/session") {
         val sessionId = call.request.cookies["session"]
-        if (LoginSessions.identityFor(sessionId) == null) {
+        val identity = LoginSessions.identityFor(sessionId)
+        if (identity == null) {
             call.response.cookies.append(
                 name = "session",
                 value = "",
@@ -26,7 +27,7 @@ fun Route.loginRoutes() {
             return@get
         }
 
-        call.respond(HttpStatusCode.NoContent)
+        call.respond(mapOf("username" to identity.username))
     }
 
     post("/logout") {

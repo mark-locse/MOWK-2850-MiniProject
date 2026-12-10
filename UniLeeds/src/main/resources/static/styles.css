@@ -67,6 +67,56 @@
 .openbtn:hover {
   background-color: #444;
 }
+
+.feed-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 1.25rem;
+  align-items: start;
+}
+
+.newsfeed,
+.assignmentfeed {
+  position: static;
+  height: 70dvh;
+  min-width: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  border-radius: 0.5rem;
+}
+
+.newsfeed {
+  background-color: #e5f1f2;
+  color: #263b3d;
+}
+
+.assignmentfeed {
+  background-color: #f5eee1;
+  color: #40382b;
+}
+
+.newsfeed img,
+.assignmentfeed img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+@media screen and (max-width: 760px) {
+  .feed-layout {
+    grid-template-columns: 1fr;
+    margin: 1rem 0;
+  }
+
+  .newsfeed,
+  .assignmentfeed {
+    height: auto;
+    max-height: 70dvh;
+  }
+}
 #main {
   transition: margin-left .5s;
   padding: 20px;

@@ -4,6 +4,7 @@ import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.forms.submitForm
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.Parameters
@@ -33,7 +34,7 @@ class ServerTest {
         )
 
         assertEquals(HttpStatusCode.Found, response.status)
-        assertEquals("/index.html", response.headers[HttpHeaders.Location])
+        assertEquals("/", response.headers[HttpHeaders.Location])
         val cookie = assertNotNull(response.headers[HttpHeaders.SetCookie])
         assertTrue(cookie.contains("session="))
         assertTrue(cookie.contains("HttpOnly"))
@@ -93,7 +94,8 @@ class ServerTest {
             header(HttpHeaders.Cookie, "session=$sessionId")
         }
 
-        assertEquals(HttpStatusCode.NoContent, validSessionResponse.status)
+        assertEquals(HttpStatusCode.OK, validSessionResponse.status)
+        assertTrue(validSessionResponse.bodyAsText().contains("\"username\":\"admin\""))
         assertEquals(HttpStatusCode.NoContent, logoutResponse.status)
         assertTrue(assertNotNull(logoutResponse.headers[HttpHeaders.SetCookie]).contains("Max-Age=0"))
         assertEquals(HttpStatusCode.Unauthorized, validationResponse.status)

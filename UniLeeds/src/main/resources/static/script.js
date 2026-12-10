@@ -21,6 +21,21 @@ function requireSession() {
     .catch(() => window.location.replace("/login.html"));
 }
 
+function returnUsername()
+{
+  fetch("/api/session", { credentials: "same-origin" })
+    .then(response => {
+      return response.json();
+    })
+    .then(user => {
+      if (user && user.username) {
+        document.getElementById("welcome-username").textContent = user.username;
+      }
+    })
+    .catch(error => {
+      console.error("Error fetching session:", error);});
+}
+document.addEventListener("DOMContentLoaded", returnUsername);
 function logOut(event) {
   event.preventDefault();
   fetch("/logout", { method: "POST", credentials: "same-origin" })
