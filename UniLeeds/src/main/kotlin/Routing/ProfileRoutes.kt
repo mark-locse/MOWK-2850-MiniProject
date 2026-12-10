@@ -1,8 +1,5 @@
 package com.example.routes
 
-// Oliver Cruise
-// StudentID: 201823825
-
 // imports
 
 import database.Users
@@ -20,15 +17,18 @@ fun Route.profileRoutes() {
     // deals with get requests to /profile
 
     get("/profile") {
+        
+        // Retrieve sessionId from cookie
+        val sessionId = call.request.cookies["session"]
 
-        val session = call.sessions.get<Session>()
+        val identity = LoginSessions.identityFor(sessionId)
 
-        if (session == null) {
+        if (identity == null) {
             call.respond(HttpStatusCode.Unauthorized)
             return@get
         }
 
-        val currentUsername = session.identity.username
+        val currentUsername = identity.username
 
         // sets currentStudent to a particular user, in this case student1
 
