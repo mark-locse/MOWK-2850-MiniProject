@@ -109,16 +109,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if ([...colourVisionSelect.options].some(option => option.value === savedPreference)) {
       colourVisionSelect.value = savedPreference;
     }
-
-    document.getElementById("save-colour-vision")?.addEventListener("click", () => {
-      const preference = colourVisionSelect.value;
-      localStorage.setItem("colourVision", preference);
-      applyColourVision(preference);
-    });
   }
 
-    try {
-        const response = await fetch("http://127.0.0.1:8080/profile");
+  try {
+
+        const response = await fetch("/profile");
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
 
         const user = await response.json();
 
@@ -129,5 +128,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (error) {
         console.error("Failed to load profile:", error);
     }
+  
 });
+
+
 
