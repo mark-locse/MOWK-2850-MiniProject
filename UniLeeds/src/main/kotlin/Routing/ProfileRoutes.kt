@@ -29,7 +29,7 @@ fun Route.profileRoutes() {
     }
 
     val currentUsername = identity.username
-    println("Logged in user: $currentUsername")
+    //println("Logged in user: $currentUsername")
 
     val user = transaction {
 
