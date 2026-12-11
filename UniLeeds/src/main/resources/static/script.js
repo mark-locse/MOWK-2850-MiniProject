@@ -109,6 +109,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     if ([...colourVisionSelect.options].some(option => option.value === savedPreference)) {
       colourVisionSelect.value = savedPreference;
     }
+
+    document.getElementById("save-colour-vision")?.addEventListener("click", () => {
+      const preference = colourVisionSelect.value;
+      localStorage.setItem("colourVision", preference);
+      applyColourVision(preference);
+    });
   }
 
   try {
